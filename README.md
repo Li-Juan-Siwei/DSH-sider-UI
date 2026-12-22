@@ -1,7 +1,8 @@
 # 侧栏工具栏与工作区文件浏览
 
 一个本地 DSH 客户端插件，包含三项侧栏增强：
-![Uploading PixPin_2026-12-23_02-45-20.png…]()
+
+<img width="2557" height="1527" alt="PixPin_2026-12-23_02-45-20" src="https://github.com/user-attachments/assets/7f4d04b5-2018-4d9c-817a-e1fc5984d09a" />
 
 仓库地址：<https://github.com/Li-Juan-Siwei/DSH-sider-UI>
 
