@@ -381,12 +381,83 @@ window.__ModuleLoader__.load({
         },
       }
     })()
+
+    const headlessConversationHeader = (() => {
+      const STYLE_ID = 'dsh-headless-conversation-header-style'
+      const CLASS = 'dsh-headless-conversation-header'
+      return {
+        apply(ctx) {
+          ctx.effect(() => {
+            const style = document.createElement('style')
+            style.id = STYLE_ID
+            style.textContent = `.${CLASS}{padding:5px 10px!important}`
+            document.head.appendChild(style)
+
+            const tagged = new Set()
+            let frame = 0
+            let disposed = false
+
+            const sync = () => {
+              frame = 0
+              if (disposed) return
+              const titlebar = document.querySelector('[data-windows-titlebar]')
+              const headless = titlebar === null
+                || getComputedStyle(titlebar).display === 'none'
+                || titlebar.getBoundingClientRect().height === 0
+              const next = new Set()
+              if (headless) {
+                for (const header of document.querySelectorAll('header')) {
+                  if (Array.from(header.classList).some(token => token.endsWith('_header'))) next.add(header)
+                }
+              }
+              for (const header of tagged) {
+                if (!next.has(header)) {
+                  header.classList.remove(CLASS)
+                  tagged.delete(header)
+                }
+              }
+              for (const header of next) {
+                if (!header.classList.contains(CLASS)) header.classList.add(CLASS)
+                tagged.add(header)
+              }
+            }
+
+            const schedule = () => {
+              if (disposed || frame !== 0) return
+              frame = requestAnimationFrame(sync)
+            }
+
+            const observer = new MutationObserver(schedule)
+            observer.observe(document.documentElement, {
+              childList: true,
+              subtree: true,
+              attributes: true,
+              attributeFilter: ['class', 'data-windows-titlebar'],
+            })
+            window.addEventListener('resize', schedule)
+            sync()
+
+            return () => {
+              disposed = true
+              if (frame !== 0) cancelAnimationFrame(frame)
+              observer.disconnect()
+              window.removeEventListener('resize', schedule)
+              for (const header of tagged) header.classList.remove(CLASS)
+              tagged.clear()
+              style.remove()
+            }
+          }, 'workspace-folder-button: headless conversation header')
+        },
+      }
+    })()
+
     return {
       inject: ['workspaces', 'sessions', 'remote', 'remote.workspaceFiles', 'sidebarRight', 'contextMenus', 'locale'],
       apply(ctx) {
         const tr = ctx.locale.bind(NS)
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'workspace-folder-button: dictionaries')
         sidebarTopActions.apply(ctx)
+        headlessConversationHeader.apply(ctx)
         ctx.effect(() => {
           const style = document.createElement('style')
           style.id = STYLE_ID
