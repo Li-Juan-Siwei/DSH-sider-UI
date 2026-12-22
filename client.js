@@ -163,7 +163,7 @@ window.__ModuleLoader__.load({
         // button so the fixed sidebar-collapse control stays available.
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-hidden-brand{visibility:hidden!important;pointer-events:none!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-fit-content{width:max-content!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}',
-        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:auto!important;z-index:3!important;display:block!important;width:fit-content!important;max-width:calc(100% - var(--dsh-sidebar-inline-padding,8px) - var(--dsh-sidebar-inline-padding,8px))!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
+        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:var(--dsh-sidebar-profile-top,6px)!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:auto!important;z-index:3!important;display:block!important;width:fit-content!important;max-width:calc(100% - var(--dsh-sidebar-inline-padding,8px) - var(--dsh-sidebar-inline-padding,8px))!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-row{height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-button{height:40px!important;min-height:0!important;max-height:40px!important}',
         // The account menu lives in a body portal. Its old full-width trigger
@@ -199,7 +199,7 @@ window.__ModuleLoader__.load({
             const untagAll = () => {
               for (const element of tagged) {
                 element.classList.remove(...ALL_CLASSES)
-                for (const property of ['--dsh-sidebar-top-new-top', '--dsh-sidebar-top-nav-left', '--dsh-sidebar-top-nav-width']) {
+                for (const property of ['--dsh-sidebar-top-new-top', '--dsh-sidebar-top-nav-left', '--dsh-sidebar-top-nav-width', '--dsh-sidebar-profile-top']) {
                   if (element.style.getPropertyValue(property) !== '') element.style.removeProperty(property)
                 }
                 restoreTitle(element)
@@ -278,6 +278,15 @@ window.__ModuleLoader__.load({
                     }
                     profileMenu = nextProfileMenu
                     if (profileMenu !== null) mark(profileMenu, PROFILE_MENU_CLASS)
+                    const logoRect = logoRow.getBoundingClientRect()
+                    const footerRect = footer.getBoundingClientRect()
+                    if (logoRect.height > 0 && footerRect.height > 0) {
+                      const top = Math.round(
+                        logoRect.top - root.getBoundingClientRect().top + root.clientTop
+                        + logoRect.height / 2 - footerRect.height / 2,
+                      )
+                      root.style.setProperty('--dsh-sidebar-profile-top', `${top}px`)
+                    }
                   }
                 }
                 const candidate = scrollRegion?.previousElementSibling
@@ -348,6 +357,7 @@ window.__ModuleLoader__.load({
               schedule()
             })
             const unsubscribeLocale = ctx.locale.subscribe(schedule)
+            window.addEventListener('resize', schedule)
             observer.observe(document.body, {
               childList: true,
               subtree: true,
@@ -363,6 +373,7 @@ window.__ModuleLoader__.load({
               if (frame !== 0) cancelAnimationFrame(frame)
               observer.disconnect()
               unsubscribeLocale()
+              window.removeEventListener('resize', schedule)
               untagAll()
               style.remove()
             }

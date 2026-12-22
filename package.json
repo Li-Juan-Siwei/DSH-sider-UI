@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-workspace-folder-button",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "private": true,
   "description": "Sidebar enhancements for DSH: an adaptive icon toolbar, workspace file browsing with previews, and a top profile entry.",
   "repository": {
