@@ -160,7 +160,7 @@ window.__ModuleLoader__.load({
         // place, move it visually over the brand row, and hide only the brand
         // button so the fixed sidebar-collapse control stays available.
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-hidden-brand{visibility:hidden!important;pointer-events:none!important}',
-        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:var(--dsh-sidebar-inline-padding,8px)!important;z-index:3!important;display:block!important;width:auto!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;overflow:visible!important}',
+        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:var(--dsh-sidebar-inline-padding,8px)!important;z-index:3!important;display:block!important;width:auto!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-row{height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-button{height:40px!important;min-height:0!important;max-height:40px!important}',
       ].join('\n')
