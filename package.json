@@ -1,0 +1,49 @@
+{
+  "name": "@local/dsh-workspace-folder-button",
+  "version": "3.2.1",
+  "private": true,
+  "description": "Sidebar enhancements for DSH: an adaptive icon toolbar, workspace file browsing with previews, and a top profile entry.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Li-Juan-Siwei/DSH-sider-UI.git"
+  },
+  "homepage": "https://github.com/Li-Juan-Siwei/DSH-sider-UI#readme",
+  "bugs": {
+    "url": "https://github.com/Li-Juan-Siwei/DSH-sider-UI/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

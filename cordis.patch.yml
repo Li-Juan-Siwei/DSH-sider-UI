@@ -1,0 +1,3 @@
+- insert:
+    - id: workspace-folder-button
+      name: '@local/dsh-workspace-folder-button'

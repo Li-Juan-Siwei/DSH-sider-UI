@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar toolbar and workspace file browser",
+    "description": "Arranges New Session, search, plugins, plugin market, scheduled tasks, and more in one icon-only 40px toolbar. It moves the bottom account menu into the top brand row and adds a Browse files button left of the date-sort control."
+  }
+}
