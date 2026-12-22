@@ -118,11 +118,12 @@ window.__ModuleLoader__.load({
       const PROFILE_ROW_CLASS = 'dsh-sidebar-profile-row'
       const PROFILE_BUTTON_CLASS = 'dsh-sidebar-profile-button'
       const PROFILE_FIT_CLASS = 'dsh-sidebar-profile-fit-content'
+      const PROFILE_MENU_CLASS = 'dsh-sidebar-profile-account-menu'
       const ALL_CLASSES = [
         NAV_CLASS, WIDE_CLASS, CELL_CLASS, BUTTON_CLASS, UNPIN_CLASS,
         ROOT_CLASS, SCROLL_REGION_CLASS, NEW_ROW_CLASS, NEW_BUTTON_CLASS, NEW_PSEUDO_CLASS, NEW_LABEL_CLASS, NEW_SHORTCUT_CLASS,
         WITH_NEW_CLASS,
-        PROFILE_BRAND_CLASS, PROFILE_FOOTER_CLASS, PROFILE_ROW_CLASS, PROFILE_BUTTON_CLASS, PROFILE_FIT_CLASS,
+        PROFILE_BRAND_CLASS, PROFILE_FOOTER_CLASS, PROFILE_ROW_CLASS, PROFILE_BUTTON_CLASS, PROFILE_FIT_CLASS, PROFILE_MENU_CLASS,
       ]
       const CSS = [
         // New Session and all pinned panel shortcuts share one toolbar row below
@@ -165,6 +166,10 @@ window.__ModuleLoader__.load({
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:auto!important;z-index:3!important;display:block!important;width:fit-content!important;max-width:calc(100% - var(--dsh-sidebar-inline-padding,8px) - var(--dsh-sidebar-inline-padding,8px))!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-row{height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-button{height:40px!important;min-height:0!important;max-height:40px!important}',
+        // The account menu lives in a body portal. Its old full-width trigger
+        // supplied a 244px minimum width; keep that popup width after the
+        // trigger itself shrinks to its contents.
+        'html body .dsh-sidebar-profile-account-menu{min-width:244px!important}',
       ].join('\n')
 
       return {
@@ -179,6 +184,7 @@ window.__ModuleLoader__.load({
             const tagged = new Set()
             const originalTitles = new Map()
             let nav = null
+            let profileMenu = null
             let frame = 0
             let disposed = false
 
@@ -200,6 +206,7 @@ window.__ModuleLoader__.load({
               }
               tagged.clear()
               nav = null
+              profileMenu = null
             }
 
             const mark = (element, className) => {
@@ -261,6 +268,16 @@ window.__ModuleLoader__.load({
                     for (let element = accountButton; element !== null && element !== root; element = element.parentElement) {
                       mark(element, PROFILE_FIT_CLASS)
                     }
+                    const nextProfileMenu = accountButton.getAttribute('aria-expanded') === 'true'
+                      ? Array.from(document.querySelectorAll('[role="menu"][data-anchor-side="top"]'))
+                        .find(menu => menu.getBoundingClientRect().width > 0) ?? null
+                      : null
+                    if (profileMenu !== null && profileMenu !== nextProfileMenu) {
+                      profileMenu.classList.remove(PROFILE_MENU_CLASS)
+                      tagged.delete(profileMenu)
+                    }
+                    profileMenu = nextProfileMenu
+                    if (profileMenu !== null) mark(profileMenu, PROFILE_MENU_CLASS)
                   }
                 }
                 const candidate = scrollRegion?.previousElementSibling
@@ -337,7 +354,7 @@ window.__ModuleLoader__.load({
               attributes: true,
               // React rewrites className on pointer entry (quietBars) and on
               // active states, so reassert our injected classes when that happens.
-              attributeFilter: ['aria-label', 'class', 'data-sidebar-scrollport'],
+              attributeFilter: ['aria-expanded', 'aria-label', 'class', 'data-sidebar-scrollport'],
             })
             sync()
 
