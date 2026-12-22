@@ -95,9 +95,9 @@ window.__ModuleLoader__.load({
       return `dsh-resource://file/session/${encodeFileSegment(sessionId)}/${normalized.split('/').map(encodeFileSegment).join('/')}`
     }
 
-    // Sidebar top actions: New Session and the five panel shortcuts form one
-    // icon-only toolbar. Kept in this bundle so a single profile plugin owns
-    // both the sidebar toolbar and the workspace file browser.
+    // Sidebar top actions: New Session and all pinned panel shortcuts form one
+    // icon-only toolbar whose spacing adapts to the pinned count. Kept in this
+    // bundle with the profile placement and workspace file browser.
     const sidebarTopActions = (() => {
       const STYLE_ID = 'dsh-sidebar-top-actions-style'
       const NAV_CLASS = 'dsh-sidebar-top-actions'
