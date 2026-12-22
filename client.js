@@ -117,11 +117,12 @@ window.__ModuleLoader__.load({
       const PROFILE_FOOTER_CLASS = 'dsh-sidebar-profile-footer'
       const PROFILE_ROW_CLASS = 'dsh-sidebar-profile-row'
       const PROFILE_BUTTON_CLASS = 'dsh-sidebar-profile-button'
+      const PROFILE_FIT_CLASS = 'dsh-sidebar-profile-fit-content'
       const ALL_CLASSES = [
         NAV_CLASS, WIDE_CLASS, CELL_CLASS, BUTTON_CLASS, UNPIN_CLASS,
         ROOT_CLASS, SCROLL_REGION_CLASS, NEW_ROW_CLASS, NEW_BUTTON_CLASS, NEW_PSEUDO_CLASS, NEW_LABEL_CLASS, NEW_SHORTCUT_CLASS,
         WITH_NEW_CLASS,
-        PROFILE_BRAND_CLASS, PROFILE_FOOTER_CLASS, PROFILE_ROW_CLASS, PROFILE_BUTTON_CLASS,
+        PROFILE_BRAND_CLASS, PROFILE_FOOTER_CLASS, PROFILE_ROW_CLASS, PROFILE_BUTTON_CLASS, PROFILE_FIT_CLASS,
       ]
       const CSS = [
         // New Session and all pinned panel shortcuts share one toolbar row below
@@ -160,7 +161,8 @@ window.__ModuleLoader__.load({
         // place, move it visually over the brand row, and hide only the brand
         // button so the fixed sidebar-collapse control stays available.
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-hidden-brand{visibility:hidden!important;pointer-events:none!important}',
-        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:var(--dsh-sidebar-inline-padding,8px)!important;z-index:3!important;display:block!important;width:auto!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
+        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-fit-content{width:max-content!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}',
+        'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-footer{position:absolute!important;top:6px!important;left:var(--dsh-sidebar-inline-padding,8px)!important;right:auto!important;z-index:3!important;display:block!important;width:fit-content!important;max-width:calc(100% - var(--dsh-sidebar-inline-padding,8px) - var(--dsh-sidebar-inline-padding,8px))!important;height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important;padding:0!important;border-top:0!important;overflow:visible!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-row{height:40px!important;min-height:0!important;max-height:40px!important;margin:0!important}',
         'html body .dsh-sidebar-top-toolbar-root .dsh-sidebar-profile-button{height:40px!important;min-height:0!important;max-height:40px!important}',
       ].join('\n')
@@ -256,6 +258,9 @@ window.__ModuleLoader__.load({
                     mark(brandButton, PROFILE_BRAND_CLASS)
                     const accountRow = accountButton.closest('[class*="triggerRow"]')
                     if (accountRow !== null && footer.contains(accountRow)) mark(accountRow, PROFILE_ROW_CLASS)
+                    for (let element = accountButton; element !== null && element !== root; element = element.parentElement) {
+                      mark(element, PROFILE_FIT_CLASS)
+                    }
                   }
                 }
                 const candidate = scrollRegion?.previousElementSibling
